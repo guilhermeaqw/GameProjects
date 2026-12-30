@@ -6,12 +6,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: windows-main
+  group: publish-windows
   cancel-in-progress: false
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -31,6 +31,8 @@ jobs:
         run: |
           if (!(Select-String -Path web/index.html -SimpleMatch 'function openProject' -Quiet)) { throw 'Interface incompleta' }
           ./tools/vpk.exe pack -u GameProjects -v "1.0.$env:GITHUB_RUN_NUMBER" -p dist -e Projetos.exe -o Releases --packTitle Projetos --framework net8-x64-desktop,webview2 -r win-x64 --noPortable
+      - name: Validar manifesto e pacote
+        run: ./desktop/Validate.ps1
       - name: Publicar atualização
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,4 +41,5 @@ jobs:
           $files = @((Get-ChildItem Releases -File | Where-Object { $_.Name -match 'Setup.exe$|full.nupkg$|^releases\.win\.json$' }).FullName)
           if ($files.Count -ne 3) { throw 'Pacote incompleto' }
           gh release create $tag @files web/index.html --target $env:GITHUB_SHA --title "Projetos $tag" --notes "Windows x64. Instale GameProjects-win-Setup.exe uma vez para receber as próximas versões. Commit $env:GITHUB_SHA" --latest
+
 
