@@ -1,0 +1,41 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: windows-main
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Compilar
+        run: |
+          dotnet tool install vpk --version 1.2.161 --tool-path tools
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet publish desktop/App.csproj -c Release -p:BuildNumber=$env:GITHUB_RUN_NUMBER -o dist
+      - name: Empacotar
+        run: |
+          if (!(Select-String -Path web/index.html -SimpleMatch 'function openProject' -Quiet)) { throw 'Interface incompleta' }
+          ./tools/vpk.exe pack -u GameProjects -v "1.0.$env:GITHUB_RUN_NUMBER" -p dist -e Projetos.exe -o Releases --packTitle Projetos --framework net8-x64-desktop,webview2 -r win-x64 --noPortable
+      - name: Publicar atualização
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v1.0.$env:GITHUB_RUN_NUMBER"
+          $files = @((Get-ChildItem Releases -File | Where-Object { $_.Name -match 'Setup.exe$|full.nupkg$|^releases-win.json$' }).FullName)
+          if ($files.Count -ne 3) { throw 'Pacote incompleto' }
+          gh release create $tag @files web/index.html --target $env:GITHUB_SHA --title "Projetos $tag" --notes "Windows x64. Instale GameProjects-win-Setup.exe uma vez para receber as próximas versões. Commit $env:GITHUB_SHA" --latest

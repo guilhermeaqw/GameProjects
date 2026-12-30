@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+dist/
+.vs/
+*.user
+*.tmp
+*.bak
+*.exe
+**/WebView/
+**/projetos.json
+*.env
+tools/
+Releases/
