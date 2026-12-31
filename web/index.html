@@ -561,6 +561,7 @@ function flushEdits(){
     if(pendingDrafts.get(id)===draft)pendingDrafts.delete(id)
     if(!pendingDrafts.size)localStorage.removeItem(journalKey)
     if(!textDirty&&!notesDirty)savedMark()}
+   tx.commit?.()
    return
   }else persist()
   savedMark()
@@ -1061,6 +1062,7 @@ function storeBrowser(){
  let tx=storeDB.transaction('library','readwrite')
  tx.objectStore('library').clear();tx.objectStore('library').put(projects,'projects')
  tx.onabort=()=>{alert('O navegador não conseguiu salvar. Exporte o projeto antes de fechar.')}
+ tx.commit?.()
  return tx
 }
 
