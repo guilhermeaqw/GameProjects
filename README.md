@@ -27,3 +27,19 @@ No Windows, instale .NET SDK 8 e o runtime WebView2. A ferramenta vpk também po
 Para testar uma atualização local, use um número menor que o do último release e instale o pacote. O executável avulso em dist serve para desenvolvimento e não instala atualizações.
 
 Os projetos incluídos são exemplos de planejamento. O estudo de The Last of Us contém spoilers e não é oficial. Créditos e licenças das dependências estão no HTML e nos arquivos de licença.
+
+## The Last of Us · Arte e design
+
+A edição visual aparece na biblioteca ao iniciar, inclusive em instalações anteriores. O aplicativo mantém o exemplo de texto e as edições existentes. Não há importação manual. O conteúdo está no bloco de dados tlou-art-v1 de web/index.html e pode ser consultado offline.
+
+São 16 páginas com 11 fichas ilustradas, moodboard, estudos dos infectados, bestiário e referências para o roteiro. O estudo contém spoilers. As imagens de The Last of Us pertencem aos respectivos titulares, Naughty Dog e Sony Interactive Entertainment. As notas de planejamento são interpretações independentes.
+
+Fontes das imagens
+
+- [Personagens e infectados](https://www.playstation.com/en-us/the-last-of-us/)
+- [The Last of Us Part I](https://www.playstation.com/en-us/games/the-last-of-us-part-i/)
+- [Joel e Ellie](https://blog.playstation.com/2023/03/15/ellie-and-joel-building-the-last-of-us-episode-1/)
+- [Estudos dos infectados](https://blog.playstation.com/2023/01/24/blooming-terror-building-the-last-of-us-episode-2/)
+- [Prólogo](https://blog.playstation.com/2023/01/18/a-fathers-love-building-the-last-of-us-episode-1/)
+- [Cenários e direção de arte](https://blog.playstation.com/2023/03/23/a-surreal-experience-building-the-last-of-us-episode-5/)
+- [Construção do mundo](https://blog.playstation.com/2023/02/07/the-last-of-us-developers-hbo-creators-on-building-the-world-around-joel-and-ellie/)
